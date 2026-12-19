@@ -1,10 +1,13 @@
 /* Everything the app keeps, in this browser only (localStorage 'brain-state'), with undo and redo per board.
 
-   state  — { version, settings: { lang, theme, flow }, boards: [board], current: boardId }
+   state  — { version, settings: { lang, theme, flow }, boards: [board], current: boardId, customApps: [app] }
    board  — { id, name, created, brain: { x, y, name, color, glasses }, nodes: [node], edges: [edge], view: { x, y, k } }
-   node   — { id, type: note|habit|joy|link|app, x, y, w, h, color, ...by type }
-            note: text, img          habit: title, emoji, days: { 'YYYY-MM-DD': true }
-            joy: text, emoji, img    link: title, url          app: app (an id from js/apps.js)
+   node   — { id, type: note|habit|joy|link|app|image|group, x, y, w, h, color, ...by type }
+            note: text, pic          habit: title, emoji, days: { 'YYYY-MM-DD': true }
+            joy: text, emoji, pic    link: title, url          app: app (an id from js/apps.js or customApps)
+            image: pic or src, caption, tag ('' | 'need' | 'joy')                group: label (a frame; cards inside move with it)
+            pic is a picture id in IndexedDB (js/pics.js); src is a picture's web address.
+   app    — { id: 'c…', name, url, emoji, color, icon }   (an app of your own choosing, from any link)
    edge   — { id, from, to, color, label }   ('brain' is the brain's id) */
 (function () {
   'use strict';
@@ -14,7 +17,7 @@
     const d = new Date(); d.setDate(d.getDate() + offset); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
     return d.toISOString().slice(0, 10);
   };
-  const SIZES = { note: [240, 150], habit: [230, 132], joy: [190, 150], link: [240, 84], app: [236, 104] };
+  const SIZES = { note: [240, 150], habit: [230, 132], joy: [190, 150], link: [240, 84], app: [236, 104], image: [240, 240], group: [560, 380] };
 
   function node(type, data) {
     const [w, h] = SIZES[type] || [220, 120];
@@ -40,12 +43,15 @@
 
   function blank(lang) {
     const b = board(lang === 'ar' ? 'عقلي' : 'My brain', lang || 'en');
-    return { version: VERSION, settings: { lang: lang || '', theme: 'night', flow: true }, boards: [b], current: b.id };
+    return { version: VERSION, settings: { lang: lang || '', theme: 'night', flow: true }, boards: [b], current: b.id, customApps: [] };
   }
 
   function clean(raw) {
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.boards) || !raw.boards.length) return null;
-    const s = { version: VERSION, settings: Object.assign({ lang: '', theme: 'night', flow: true }, raw.settings), boards: [], current: raw.current };
+    const s = { version: VERSION, settings: Object.assign({ lang: '', theme: 'night', flow: true }, raw.settings), boards: [], current: raw.current, customApps: [] };
+    for (const a of Array.isArray(raw.customApps) ? raw.customApps : []) {
+      if (a && a.id && a.url) s.customApps.push({ id: String(a.id), name: String(a.name || a.url), url: String(a.url), emoji: String(a.emoji || ''), color: String(a.color || '#8b6cf6'), icon: String(a.icon || '') });
+    }
     for (const b of raw.boards) {
       if (!b || !b.id) continue;
       const ids = new Set(['brain']);
@@ -113,12 +119,46 @@
     },
     connected: (a, z) => Store.board().edges.some(e => (e.from === a && e.to === z) || (e.from === z && e.to === a)),
 
-    exportJSON: () => JSON.stringify(state, null, 1),
-    importJSON(text) {
-      const s = clean(JSON.parse(text)); if (!s) throw new Error('bad');
-      // Imported boards join the ones here; one with the same id replaces it.
+    // The export carries its pictures with it, as data: URLs.
+    async exportJSON() {
+      const pictures = {};
+      for (const id of Store.usedPics()) { const d = await Pics.dataURL(id); if (d) pictures[id] = d; }
+      return JSON.stringify(Object.assign({}, state, { pictures }), null, 1);
+    },
+    async importJSON(text) {
+      const raw = JSON.parse(text), s = clean(raw); if (!s) throw new Error('bad');
+      for (const [id, d] of Object.entries(raw.pictures || {})) if (typeof d === 'string' && d.startsWith('data:image/')) await Pics.fromDataURL(d, id);
+      // Imported boards (and apps) join the ones here; one with the same id replaces it.
       for (const b of s.boards) { const i = state.boards.findIndex(x => x.id === b.id); i >= 0 ? state.boards[i] = b : state.boards.push(b); }
+      for (const a of s.customApps) { const i = state.customApps.findIndex(x => x.id === a.id); i >= 0 ? state.customApps[i] = a : state.customApps.push(a); }
+      await Store.migrate();
       Store.switchTo(s.boards[0].id);
+    },
+    usedPics() {
+      const used = new Set();
+      for (const b of state.boards) for (const n of b.nodes) if (n.pic) used.add(n.pic);
+      return used;
+    },
+    // Pictures kept inside cards by the first version (node.img, a data: URL) move to IndexedDB.
+    async migrate() {
+      let moved = false;
+      for (const b of state.boards) for (const n of b.nodes) {
+        if (typeof n.img === 'string' && n.img.startsWith('data:')) { try { n.pic = await Pics.fromDataURL(n.img); delete n.img; moved = true; } catch { } }
+      }
+      if (moved) { write(); last = snap(); }
+    },
+
+    // Apps of your own, from any link. They belong to every board.
+    addApp(a) { const app = Object.assign({ id: 'c' + uid(), emoji: '', color: '#8b6cf6', icon: '' }, a); state.customApps.push(app); save(); listeners.forEach(f => f('apps')); return app; },
+    updateApp(id, data) { const a = state.customApps.find(x => x.id === id); if (a) { Object.assign(a, data); save(); listeners.forEach(f => f('apps')); } },
+    removeApp(id) {
+      state.customApps = state.customApps.filter(a => a.id !== id);
+      for (const b of state.boards) {
+        const gone = new Set(b.nodes.filter(n => n.type === 'app' && n.app === id).map(n => n.id));
+        b.nodes = b.nodes.filter(n => !gone.has(n.id));
+        b.edges = b.edges.filter(e => !gone.has(e.from) && !gone.has(e.to));
+      }
+      past = []; future = []; last = snap(); save(); listeners.forEach(f => f("apps"));
     },
 
     // Habits

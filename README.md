@@ -8,7 +8,9 @@ Static site, no build step, no server: open it from any static host (GitHub Page
 
 | Card | What it is |
 |---|---|
-| **App** | One of my other apps: [Maktabty](https://github.com/SamehBilal/books), [Mogassamaty](https://github.com/SamehBilal/figures), [Samā'ī](https://github.com/SamehBilal/music), [Debts](https://github.com/SamehBilal/debts), [Book List](https://github.com/SamehBilal/book-list), [My Watch List](https://github.com/SamehBilal/my-anime-list), [Top 100 Egypt](https://github.com/SamehBilal/top-100). Tick it under **My apps** and it plugs into the brain, with a link to open it and its numbers. |
+| **App** | One of my other apps: [Maktabty](https://github.com/SamehBilal/books), [Mogassamaty](https://github.com/SamehBilal/figures), [Samā'ī](https://github.com/SamehBilal/music), [Debts](https://github.com/SamehBilal/debts), [Book List](https://github.com/SamehBilal/book-list), [My Watch List](https://github.com/SamehBilal/my-anime-list), [Top 100 Egypt](https://github.com/SamehBilal/top-100). Tick it under **My apps** and it plugs into the brain, with a link to open it and its numbers. **Another app** adds any other app or site from a link, with its own icon (the site's, an emoji, or a picture you upload). |
+| **Picture** | A photo of something you need or something that makes you happy: mark it 🛒 *I need it* or 😊 *Makes me happy*, and give it a caption. |
+| **Group** | A frame around cards, with a name ("Things I need", "Summer"…). Dragging it carries everything inside. |
 | **Habit** | Tick it each day. It keeps a streak and shows the last seven days (tap a day to fix it). |
 | **Joy** | Something that makes you happy: an emoji, a few words, a picture. |
 | **Note** | Free text. Drop or paste a picture onto it too. |
@@ -22,13 +24,15 @@ Static site, no build step, no server: open it from any static host (GitHub Page
 - **New note:** double-click the board. The dock at the bottom adds the other cards. A new card hangs off the selected card, or else off the brain.
 - **Connect:** drag from a dot on a card's edge onto another card. Drop it on empty board and you get a new connected note.
 - **Edit:** double-click a card's text. Click a card or a wire to get its colours and actions (picture, link, label, flip, duplicate, delete).
+- **Pictures:** drop them on the board, paste them, or use the **Picture** button. Several at once land in a grid inside a new group. Dropping a picture on a picture, joy or note card changes its picture; pasting a picture's web address makes a picture card too.
+- **Groups:** <kbd>Shift</kbd> + drag on the board draws a box to select several cards (<kbd>Shift</kbd> + click adds or removes one), then **Put in a group** or <kbd>Ctrl</kbd>+<kbd>G</kbd>. The **Group** button groups the selection, or adds an empty group. With a group selected, new cards go inside it. **Ungroup** keeps the cards; **Delete** removes the group and what is in it.
 - **Arrange** (the last dock button) lays everything out as a tree around the brain.
 - **Boards:** as many as you like, in the side panel.
 - **Themes:** Night, Paper, Sticky notes, Sketch, Ocean and Forest. "Moving wires" animates the brain's wires.
-- **Keys:** <kbd>Del</kbd> delete · <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo / redo · <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate · <kbd>Enter</kbd> edit · <kbd>F</kbd> fit · <kbd>Esc</kbd> deselect.
-- **Export / Import** keeps a JSON copy of every board.
+- **Keys:** <kbd>Del</kbd> delete · <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> undo / redo · <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate · <kbd>Ctrl</kbd>+<kbd>A</kbd> select all · <kbd>Ctrl</kbd>+<kbd>G</kbd> group · <kbd>Enter</kbd> edit · <kbd>F</kbd> fit · <kbd>Esc</kbd> deselect.
+- **Export / Import** keeps a JSON copy of every board, with its pictures and your own apps.
 
-Everything stays in this browser (`localStorage`, key `brain-state`).
+Everything stays in this browser: boards in `localStorage` (key `brain-state`), pictures in IndexedDB (`brain-pictures`), shrunk to at most 1100 px.
 
 ## The apps' numbers
 
@@ -60,8 +64,9 @@ Open http://localhost:5190/brain-x2/. It serves this repo and the sister repos b
 | `index.html`, `css/app.css` | The page and all its themes |
 | `js/i18n.js` | Arabic and English |
 | `js/apps.js` | My other apps and how to read their numbers |
-| `js/store.js` | Boards, saving, undo and redo |
+| `js/store.js` | Boards, your own apps, saving, undo and redo, export and import |
+| `js/pics.js` | Pictures in IndexedDB |
 | `js/brain.js` | The brain: drawing, mood, eyes |
-| `js/board.js` | The canvas: pan and zoom, cards, wires, dragging, connecting, arranging |
-| `js/ui.js` | The side panel, dock, rail and dialogs |
+| `js/board.js` | The canvas: pan and zoom, cards, groups, wires, selecting, dragging, connecting, arranging |
+| `js/ui.js` | The side panel, dock, rail and dialogs (the "another app" form too) |
 | `sw.js`, `manifest.webmanifest` | Install and offline |

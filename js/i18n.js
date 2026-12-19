@@ -63,6 +63,33 @@
     mood2: ['Happy — every habit done today!', 'سعيد — أنجزت كل عادات اليوم!'],
     moodNone: ['Add a habit to cheer me up', 'أضف عادة لتسعدني'],
     flow: ['Moving wires', 'أسلاك متحركة'],
+    need: ['I need it', 'أحتاجه'],
+    happy: ['Makes me happy', 'يسعدني'],
+    caption: ['Add a caption…', 'أضف تعليقًا…'],
+    changePicture: ['Change picture', 'غيّر الصورة'],
+    notPicture: ['That picture could not be opened', 'تعذّر فتح هذه الصورة'],
+    pictures: ['Pictures', 'صور'],
+    addPictures: ['Add pictures (or drop them on the board)', 'أضف صورًا (أو أفلتها على اللوحة)'],
+    group: ['Group', 'مجموعة'],
+    groupHint: ['Group what is selected, or add an empty group', 'اجمع المحدد، أو أضف مجموعة فارغة'],
+    groupThem: ['Put in a group', 'ضعها في مجموعة'],
+    newGroup: ['Name this group', 'سمِّ هذه المجموعة'],
+    ungroup: ['Ungroup (keeps the cards)', 'فك المجموعة (تبقى البطاقات)'],
+    deleteGroup: ['Delete the group and everything in it', 'احذف المجموعة وكل ما فيها'],
+    selectInside: ['Select what is inside', 'حدد ما بداخلها'],
+    otherApp: ['Another app', 'تطبيق آخر'],
+    otherAppHint: ['From any link', 'من أي رابط'],
+    newApp: ['Add an app from a link', 'أضف تطبيقًا من رابط'],
+    editApp: ['Edit app', 'عدّل التطبيق'],
+    appName: ['Name', 'الاسم'],
+    appLink: ['Link', 'الرابط'],
+    appIcon: ['Icon', 'الأيقونة'],
+    upload: ['Upload', 'ارفع'],
+    useSiteIcon: ['Site icon', 'أيقونة الموقع'],
+    save: ['Save', 'حفظ'],
+    edit: ['Edit', 'تعديل'],
+    removeApp: ['Remove this app from every board?', 'أتزيل هذا التطبيق من كل اللوحات؟'],
+    badLink: ['That link does not look right', 'هذا الرابط لا يبدو صحيحًا'],
     themes: { night: ['Night', 'ليل'], paper: ['Paper', 'ورق'], pastel: ['Sticky notes', 'أوراق لاصقة'], sketch: ['Sketch', 'رسم يدوي'], ocean: ['Ocean', 'محيط'], forest: ['Forest', 'غابة'] },
     helpBody: [
       `<h2>How it works</h2>
@@ -72,7 +99,9 @@
         <li><b>New note:</b> double-click the board.</li>
         <li><b>Connect:</b> drag from a dot on a card’s edge onto another card. Drop it on empty board for a new connected note.</li>
         <li><b>Edit:</b> double-click a card’s text. Click a card or wire for its colours and actions.</li>
-        <li><b>Pictures:</b> drop or paste an image onto a Joy or Note card.</li>
+        <li><b>Pictures:</b> drop pictures on the board, paste them, or use the Picture button. Mark each as 🛒 <i>I need it</i> or 😊 <i>Makes me happy</i>. Several at once land in a group.</li>
+        <li><b>Groups:</b> <kbd>Shift</kbd> + drag to select several cards (or <kbd>Shift</kbd> + click), then <i>Put in a group</i> (<kbd>Ctrl</kbd>+<kbd>G</kbd>). A group carries its cards when you drag it; with a group selected, new cards go inside it.</li>
+        <li><b>Apps:</b> plug in your own apps from the side panel, or any other app or site from a link with <i>Another app</i>.</li>
         <li><b>Keys:</b> <kbd>Del</kbd> delete · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Ctrl</kbd>+<kbd>Y</kbd> redo · <kbd>Ctrl</kbd>+<kbd>D</kbd> duplicate · <kbd>F</kbd> fit · <kbd>Esc</kbd> deselect</li>
       </ul>
       <p>The brain’s mood follows today’s habits. Everything stays in this browser; use Export to keep a copy.</p>`,
@@ -83,7 +112,9 @@
         <li><b>ملاحظة جديدة:</b> انقر مرتين على اللوحة.</li>
         <li><b>التوصيل:</b> اسحب من نقطة على حافة بطاقة إلى بطاقة أخرى، أو أفلته على مكان فارغ لملاحظة موصولة جديدة.</li>
         <li><b>التحرير:</b> انقر مرتين على نص البطاقة. انقر على بطاقة أو سلك لألوانه وأوامره.</li>
-        <li><b>الصور:</b> أفلت صورة أو الصقها على بطاقة «ما يسعدني» أو ملاحظة.</li>
+        <li><b>الصور:</b> أفلت صورًا على اللوحة أو الصقها أو استخدم زر «صورة». علّم كل صورة 🛒 <i>أحتاجه</i> أو 😊 <i>يسعدني</i>. عدة صور معًا توضع في مجموعة.</li>
+        <li><b>المجموعات:</b> <kbd>Shift</kbd> مع السحب لتحديد عدة بطاقات (أو <kbd>Shift</kbd> مع النقر)، ثم «ضعها في مجموعة» (<kbd>Ctrl</kbd>+<kbd>G</kbd>). المجموعة تحمل بطاقاتها حين تسحبها، والبطاقات الجديدة تدخلها حين تكون محددة.</li>
+        <li><b>التطبيقات:</b> وصّل تطبيقاتك من اللوحة الجانبية، أو أي تطبيق أو موقع آخر من رابط عبر «تطبيق آخر».</li>
         <li><b>المفاتيح:</b> <kbd>Del</kbd> حذف · <kbd>Ctrl</kbd>+<kbd>Z</kbd> تراجع · <kbd>Ctrl</kbd>+<kbd>Y</kbd> إعادة · <kbd>Ctrl</kbd>+<kbd>D</kbd> نسخة · <kbd>F</kbd> اعرض الكل · <kbd>Esc</kbd> إلغاء التحديد</li>
       </ul>
       <p>مزاج العقل يتبع عادات اليوم. كل شيء محفوظ في هذا المتصفح؛ استخدم «تصدير» لحفظ نسخة.</p>`

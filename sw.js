@@ -1,7 +1,7 @@
 /* Works offline: the app's own files come from the cache first; everything else (the other apps' icons) from the network, cached as it passes.
    Change VERSION whenever a file changes so installed copies pick up the new one. */
-const VERSION = 'brain-1';
-const PRECACHE = ['./', 'index.html', 'css/app.css', 'js/i18n.js', 'js/apps.js', 'js/store.js', 'js/brain.js', 'js/board.js', 'js/ui.js', 'assets/icon.svg', 'manifest.webmanifest'];
+const VERSION = 'brain-2';
+const PRECACHE = ['./', 'index.html', 'css/app.css', 'js/i18n.js', 'js/apps.js', 'js/pics.js', 'js/store.js', 'js/brain.js', 'js/board.js', 'js/ui.js', 'assets/icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

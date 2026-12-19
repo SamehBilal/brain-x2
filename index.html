@@ -51,6 +51,7 @@
 
   <main id="stage" dir="ltr">
     <div id="world">
+      <div id="groups"></div>
       <svg id="wires" aria-hidden="true"></svg>
       <div id="nodes"></div>
     </div>
@@ -61,6 +62,7 @@
     </div>
 
     <div id="selbar" class="floatbar" hidden></div>
+    <div id="marquee" hidden></div>
 
     <nav id="rail" class="floatbar vertical">
       <button data-do="in" data-tt="zoomIn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -78,8 +80,10 @@
       <button data-add="note" data-tt="note"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg><span data-t="note">Note</span></button>
       <button data-add="habit" data-tt="habit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-t="habit">Habit</span></button>
       <button data-add="joy" data-tt="joy"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="joy">Joy</span></button>
+      <button data-add="picture" data-tt="addPictures"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span data-t="picture">Picture</span></button>
       <button data-add="link" data-tt="link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span data-t="link">Link</span></button>
       <button data-add="app" data-tt="pickApp"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13v7M13 16.5h7"/></svg><span data-t="appNode">App</span></button>
+      <button data-add="group" data-tt="groupHint"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke-dasharray="3 3"/><rect x="7" y="8" width="5" height="5" rx="1"/><rect x="13" y="11" width="4" height="5" rx="1"/></svg><span data-t="group">Group</span></button>
       <span class="sep"></span>
       <button data-add="arrange" data-tt="arrange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="12" cy="20.5" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="20.5" cy="12" r="1.5"/><path d="M12 6v3.5M12 14.5V18M6 12h3.5M14.5 12H18"/></svg></button>
     </nav>
@@ -92,13 +96,30 @@
     <form method="dialog">
       <p class="ask-label"></p>
       <input type="text" dir="auto">
-      <div class="dlg-btns"><button value="cancel" class="chip">✕</button><button value="ok" class="chip primary">OK</button></div>
+      <div class="dlg-btns"><button type="button" value="cancel" class="chip" data-close>✕</button><button value="ok" class="chip primary">OK</button></div>
     </form>
   </dialog>
 
   <dialog id="apps">
     <h2 data-t="pickApp">Plug in an app</h2>
     <div class="app-grid"></div>
+  </dialog>
+
+  <dialog id="app-form">
+    <form method="dialog">
+      <h2 class="form-title"></h2>
+      <label class="row"><span data-t="appName">Name</span><input name="name" required dir="auto" maxlength="40"></label>
+      <label class="row"><span data-t="appLink">Link</span><input name="url" required type="text" inputmode="url" placeholder="https://" dir="ltr"></label>
+      <div class="row icon-row">
+        <span data-t="appIcon">Icon</span>
+        <span class="app-icon big" id="form-icon"></span>
+        <input name="emoji" maxlength="8" class="emoji-in" placeholder="🔗">
+        <button type="button" class="chip" id="form-upload" data-t="upload">Upload</button>
+        <button type="button" class="chip" id="form-clear" data-t="useSiteIcon">Site icon</button>
+      </div>
+      <div class="row"><span data-t="color">Colour</span><div class="form-colors"></div></div>
+      <div class="dlg-btns"><button type="button" value="cancel" class="chip" data-close>✕</button><button value="ok" class="chip primary" data-t="save">Save</button></div>
+    </form>
   </dialog>
 
   <dialog id="help">
@@ -108,6 +129,7 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/apps.js"></script>
+  <script src="js/pics.js"></script>
   <script src="js/store.js"></script>
   <script src="js/brain.js"></script>
   <script src="js/board.js"></script>

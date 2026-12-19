@@ -98,12 +98,27 @@
     }
   ];
 
+  // An app of your own (Store.state.customApps), shaped like the ones above.
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  function custom(c) {
+    let fav = '';
+    try { fav = new URL('/favicon.ico', c.url).href; } catch { }
+    return {
+      id: c.id, custom: true, href: c.url, iconUrl: c.icon || fav, emoji: c.emoji || '🔗', color: c.color || '#8b6cf6',
+      name: both(c.name, c.name), tag: both(host(c.url), host(c.url)), peek: async () => null
+    };
+  }
+  const mine = () => (window.Store?.state.customApps || []).map(custom);
+
   const cache = {};
   window.Apps = {
     list: APPS,
-    get: id => APPS.find(a => a.id === id),
-    url: a => BASE + a.path,
-    icon: a => BASE + a.icon,
+    all: () => [...APPS, ...mine()],
+    mine,
+    get: id => APPS.find(a => a.id === id) || mine().find(a => a.id === id),
+    url: a => a.custom ? a.href : BASE + a.path,
+    icon: a => a.custom ? a.iconUrl : BASE + a.icon,
+    host,
     // The stat line, fetched once per page load (refresh() forgets it).
     stat(id) {
       const a = this.get(id); if (!a) return Promise.resolve(null);
