@@ -1,0 +1,13 @@
+{
+  "name": "Brain · عقلي",
+  "short_name": "Brain",
+  "description": "A brainstorm board with your brain in the middle: your apps, habits, joys, notes and links.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e1e1e",
+  "theme_color": "#1e1e1e",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
